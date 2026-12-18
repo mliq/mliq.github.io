@@ -14,7 +14,7 @@ test.describe('UI interactions and a11y affordances (minimal)', () => {
 
   test('CTAs visible and actionable', async ({ page }) => {
     await page.goto(fileUrl());
-    await expect(page.locator('#home a[href*="linkedin.com/in/liquori"]').first()).toBeVisible();
+    await expect(page.locator('.hero .cta a[href*="linkedin.com/in/liquori"]').first()).toBeVisible();
     await expect(page.locator('a[href*="github.com/mliq"]').first()).toBeVisible();
   });
 });
