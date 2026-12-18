@@ -3,6 +3,8 @@ import * as path from 'path';
 
 function fileUrl() { return 'file://' + path.resolve(process.cwd(), 'index.html'); }
 
+const mediaSelector = 'img, video, svg';
+
 interface MediaMeasurement {
   cardIndex: number;
   cardId: string;
@@ -50,7 +52,7 @@ for (const viewport of viewports) {
     });
 
     test(`media containers have consistent sizing and centering at ${viewport.width}px`, async ({ page }) => {
-      const measurements = await page.evaluate(() => {
+      const measurements = await page.evaluate((mediaSelector) => {
         const cards = document.querySelectorAll('article');
         const results: MediaMeasurement[] = [];
         
@@ -58,15 +60,17 @@ for (const viewport of viewports) {
           const mediaDiv = card.querySelector('.project-media');
           if (mediaDiv) {
             const mediaBox = mediaDiv.getBoundingClientRect();
-            const mediaContent = mediaDiv.querySelector('img, video');
+            const mediaContent = mediaDiv.querySelector(mediaSelector);
             const contentBox = mediaContent ? mediaContent.getBoundingClientRect() : null;
+            // The brand figure occupies the media slot; its artwork is intentionally inset.
+            const layoutBox = mediaContent?.closest('.brand-lockup--card')?.getBoundingClientRect() ?? contentBox;
             
             const wastedSpace = {
-              horizontal: contentBox ? Math.max(0, mediaBox.width - contentBox.width) : 0,
-              vertical: contentBox ? Math.max(0, mediaBox.height - contentBox.height) : 0
+              horizontal: layoutBox ? Math.max(0, mediaBox.width - layoutBox.width) : 0,
+              vertical: layoutBox ? Math.max(0, mediaBox.height - layoutBox.height) : 0
             };
             
-            const contentUtilization = contentBox ? (contentBox.width / mediaBox.width) * 100 : 0;
+            const contentUtilization = layoutBox ? (layoutBox.width / mediaBox.width) * 100 : 0;
             
             results.push({
               cardIndex: index,
@@ -76,7 +80,7 @@ for (const viewport of viewports) {
                 width: Math.round(mediaBox.width),
                 height: Math.round(mediaBox.height)
               },
-              mediaContent: contentBox ? {
+              mediaContent: mediaContent && contentBox ? {
                 width: Math.round(contentBox.width),
                 height: Math.round(contentBox.height),
                 tagName: mediaContent.tagName,
@@ -93,7 +97,7 @@ for (const viewport of viewports) {
         });
         
         return results;
-      });
+      }, mediaSelector);
 
       console.log(`Media measurements for ${viewport.name} (${viewport.width}px):`, measurements);
 
@@ -118,7 +122,8 @@ for (const viewport of viewports) {
 
       // Check content utilization - no card should waste excessive space
       measurements.forEach(measurement => {
-        const { cardId, contentUtilization, wastedSpace } = measurement;
+        const { cardId, mediaContent, contentUtilization, wastedSpace } = measurement;
+        expect(mediaContent?.width ?? 0, `${cardId} should have rendered media`).toBeGreaterThan(0);
         
         // Content should utilize at least 75% of container width (except for complex layouts like Petfinder device frame)
         if (!cardId.includes('petfinder')) {
@@ -142,18 +147,18 @@ for (const viewport of viewports) {
         if (mediaContent && mediaContainer.width > mediaContent.width) {
           // For content smaller than container, verify it appears centered
           // This is a visual check that would require element positioning
-          console.log(`${cardId}: Container ${mediaContainer.width}px, Content ${mediaContent.width}px, Utilization ${measurement.contentUtilization}%`);
+          console.log(`${cardId}: Container ${mediaContainer.width}px, Media ${mediaContent.width}px, Layout utilization ${measurement.contentUtilization}%`);
         }
       });
     });
 
     test(`media aspect ratios are preserved across viewports`, async ({ page }) => {
-      const measurements = await page.evaluate(() => {
+      const measurements = await page.evaluate((mediaSelector) => {
         const cards = document.querySelectorAll('article');
         const results: any[] = [];
         
         cards.forEach((card, index) => {
-          const mediaContent = card.querySelector('.project-media img, .project-media video');
+          const mediaContent = card.querySelector('.project-media')?.querySelector(mediaSelector);
           if (mediaContent) {
             const contentBox = mediaContent.getBoundingClientRect();
             const aspectRatio = contentBox.width / contentBox.height;
@@ -171,7 +176,7 @@ for (const viewport of viewports) {
         });
         
         return results;
-      });
+      }, mediaSelector);
 
       console.log(`Aspect ratios for ${viewport.name}:`, measurements);
 
@@ -201,7 +206,7 @@ test('media containers scale proportionally across viewports', async ({ page }) 
     await page.goto(fileUrl());
     await page.waitForLoadState('load');
 
-    const measurements = await page.evaluate((viewportName) => {
+    const measurements = await page.evaluate(({ viewportName, mediaSelector }) => {
       const cards = document.querySelectorAll('article');
       const results: any[] = [];
       
@@ -209,7 +214,7 @@ test('media containers scale proportionally across viewports', async ({ page }) 
         const mediaDiv = card.querySelector('.project-media');
         if (mediaDiv) {
           const mediaBox = mediaDiv.getBoundingClientRect();
-          const mediaContent = mediaDiv.querySelector('img, video');
+          const mediaContent = mediaDiv.querySelector(mediaSelector);
           const contentBox = mediaContent ? mediaContent.getBoundingClientRect() : null;
           
           results.push({
@@ -229,7 +234,7 @@ test('media containers scale proportionally across viewports', async ({ page }) 
       });
       
       return results;
-    }, viewport.name);
+    }, { viewportName: viewport.name, mediaSelector });
 
     allMeasurements.push(...measurements);
   }

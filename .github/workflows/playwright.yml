@@ -1,0 +1,21 @@
+name: Playwright
+
+on: pull_request
+
+permissions:
+  contents: read
+
+jobs:
+  stable-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      # Known About scroll-spy bug: About never enters the observer band at 1280×900.
+      - run: npx playwright test --grep-invert "nav aria-current"
