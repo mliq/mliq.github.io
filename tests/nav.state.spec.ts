@@ -18,5 +18,20 @@ test('nav aria-current updates on scroll for Experience and About', async ({ pag
   await page.locator('#about').scrollIntoViewIfNeeded();
   await page.waitForTimeout(150);
   await expect(page.locator('nav a[href="#about"][aria-current="page"]')).toHaveCount(1);
+  await expect(page.getByRole('link', { name: 'About' })).toBeInViewport();
+  await expect(page.locator('nav a[aria-current="page"]')).toHaveCount(1);
+
+  await page.locator('#experience').scrollIntoViewIfNeeded();
+  await expect(page.locator('nav a[aria-current="page"]')).toHaveAttribute('href', '#experience');
 });
 
+test('nav links highlight About and Contact even near the end of the page', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto(fileUrl());
+
+  const current = page.locator('nav a[aria-current="page"]');
+  await page.locator('nav a[href="#about"]').click();
+  await expect(current).toHaveAttribute('href', '#about');
+  await page.locator('nav a[href="#contact"]').click();
+  await expect(current).toHaveAttribute('href', '#contact');
+});
