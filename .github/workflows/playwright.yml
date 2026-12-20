@@ -17,5 +17,4 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      # Known About scroll-spy bug: About never enters the observer band at 1280×900.
-      - run: npx playwright test --grep-invert "nav aria-current"
+      - run: npm test
