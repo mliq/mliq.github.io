@@ -20,3 +20,21 @@ test('nav aria-current updates on scroll for Experience and About', async ({ pag
   await expect(page.locator('nav a[href="#about"][aria-current="page"]')).toHaveCount(1);
 });
 
+test('keyboard activation marks just the requested section at the page end', async ({ page }) => {
+    await page.goto(fileUrl());
+    for (const id of ['about', 'contact', 'about']) {
+        await page.locator('nav a[href="#' + id + '"]').press('Enter');
+        await expect(page.locator('nav [aria-current]')).toHaveAttribute('href', '#' + id);
+    }
+});
+
+test('large navigation labels fit at 320px and named roles retain section semantics', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 812 });
+    await page.goto(fileUrl());
+    await page.addStyleTag({ content: '.nav-links a { font-size: 32px }' });
+    await expect(page.locator('.role-segments[role="list"]')).toHaveCount(0);
+    await expect(page.getByRole('region', { name: /Principal Software Engineer \(Wonder\)/ })).toHaveCount(1);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Michael Liquori');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+    await expect(page.getByRole('link', { name: 'Contact', exact: true })).toBeInViewport({ ratio: 1 });
+});

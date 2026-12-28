@@ -70,8 +70,8 @@ h2{font-size:15px;font-weight:650;letter-spacing:.01em;margin-bottom:24px;color:
 .footer .social{gap:25px}
 @media(max-width:760px){
  .container,.nav-container{width:calc(100% - 44px)}
- .nav-container{flex-wrap:wrap;gap:0 14px;min-height:auto;padding:14px 0 9px}
- .nav-links{gap:24px}
+ .nav-container{column-gap:14px;min-height:auto;padding:14px 0 9px}
+ .nav-links{flex-wrap:wrap;gap:0 24px}
  .hero{padding:38px 0 40px}
  .identity{grid-template-columns:minmax(0,1fr) 76px;gap:16px;align-items:start}
  .avatar{width:76px;height:76px;margin-top:3px}
@@ -88,7 +88,7 @@ h2{font-size:15px;font-weight:650;letter-spacing:.01em;margin-bottom:24px;color:
  .role-segment+.role-segment{margin-top:23px}
  .about{padding:30px 0}
 }
-@media(max-width:390px){.container,.nav-container{width:calc(100% - 36px)}.identity{column-gap:12px;grid-template-columns:minmax(0,1fr) 64px}.avatar{width:64px;height:64px}.nav-links{gap:20px}}
+@media(max-width:390px){.container,.nav-container{width:calc(100% - 36px)}.identity{column-gap:12px;grid-template-columns:minmax(0,1fr) 64px}.avatar{width:64px;height:64px}.nav-links{column-gap:20px}}
 @media(max-width:760px){
  .identity{row-gap:0}
  .intro{display:contents}

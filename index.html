@@ -39,8 +39,8 @@
         <title>Michael Liquori — Principal Software Engineer</title>
         <link rel="canonical" href="https://mliq.github.io/">
         <link rel="icon" type="image/svg+xml" href="favicon.svg">
-        <link rel="preload" href="public/styles/site.css?v=20261228-2" as="style">
-        <link rel="stylesheet" href="public/styles/site.css?v=20261228-2">
+        <link rel="preload" href="public/styles/site.css?v=20261228-3" as="style">
+        <link rel="stylesheet" href="public/styles/site.css?v=20261228-3">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta name="description"
             content="Principal engineer focused on platform modernization, cross-business architecture, and AI developer productivity.">
@@ -161,7 +161,7 @@
                     <article class="project-card project-split">
                         <div class="project-content multi-role">
                             <h3 class="role-header"><span class="role-title">Wonder / Grubhub</span></h3>
-                            <div class="role-segments" role="list">
+                            <div class="role-segments">
                                 <section class="role-segment" aria-labelledby="wonder-principal">
                                     <h4 id="wonder-principal" class="role-subheader"><span class="role-title">Principal
                                             Software Engineer (Wonder)</span><span class="role-dates"><time
@@ -340,26 +340,33 @@
 <script>
             (function () {
                 function initNavigation() {
-                    if (!('IntersectionObserver' in window)) return;
-                    var sections = [
-                        { id: 'experience', selector: 'nav a[href="#experience"]' },
-                        { id: 'about', selector: 'nav a[href="#about"]' },
-                        { id: 'contact', selector: 'nav a[href="#contact"]' }
-                    ];
-                    function debounce(fn, ms) { var t; return function () { clearTimeout(t); var args = arguments, ctx = this; t = setTimeout(function () { fn.apply(ctx, args); }, ms); }; }
-                    sections.forEach(function (s) {
-                        var link = document.querySelector(s.selector);
-                        var section = document.getElementById(s.id);
-                        if (!link || !section) return;
-                        var update = debounce(function (e) {
-                            if (e.isIntersecting) { link.setAttribute('aria-current', 'page'); }
-                            else { link.removeAttribute('aria-current'); }
-                        }, 50);
-                        var obs = new IntersectionObserver(function (entries) {
-                            entries.forEach(function (e) { update(e); });
-                        }, { rootMargin: '-20% 0px -60% 0px', threshold: [0, 0.1, 0.5, 1] });
-                        obs.observe(section);
-                    });
+                    const links = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
+                    const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+                    let current;
+
+                    function update() {
+                        const boxes = sections.map(section => section.getBoundingClientRect());
+                        const line = window.innerHeight * 0.35;
+                        let index = boxes.findIndex(box => box.top <= line && box.bottom > line);
+
+                        // About and Contact can share the same final scroll position.
+                        if (Math.ceil(window.scrollY + window.innerHeight) >= document.documentElement.scrollHeight) {
+                            const startsHere = box => box.top >= 0 && box.top < window.innerHeight;
+                            const target = links.findIndex((link, i) => link.hash === location.hash && startsHere(boxes[i]));
+                            const first = boxes.findIndex(startsHere);
+                            if (target >= 0) index = target;
+                            else if (first >= 0) index = first;
+                        }
+                        if (current === links[index]) return;
+                        if (current) current.removeAttribute('aria-current');
+                        current = links[index];
+                        if (current) current.setAttribute('aria-current', 'page');
+                    }
+
+                    window.addEventListener('scroll', update, { passive: true });
+                    window.addEventListener('hashchange', update);
+                    window.addEventListener('resize', update);
+                    update();
                 }
 
                 if (document.readyState === 'loading') {
