@@ -11,21 +11,13 @@
                     if (saved === 'dark' || saved === 'light') {
                         d.setAttribute('data-theme', saved);
                     } else {
-                        d.setAttribute('data-theme', 'dark');
+                        d.setAttribute('data-theme', 'light');
                     }
                 } catch (e) { }
             })();
         </script>
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link rel="preconnect" href="https://www.googletagmanager.com">
-        <!-- Fonts: Noto Sans JP (body) and Raleway (headings) -->
-        <link rel="preload" as="style"
-            href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Raleway:wght@600;700;800&display=swap">
-        <link rel="stylesheet"
-            href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Raleway:wght@600;700;800&display=swap">
         <link rel="preload" as="image" href="public/img/avatar.webp">
-        <link rel="preload" as="image" href="public/img/petfinder-demo/cover.webp">
 
         <script>
             (function () {
@@ -47,13 +39,13 @@
         <title>Michael Liquori — Principal Software Engineer</title>
         <link rel="canonical" href="https://mliq.github.io/">
         <link rel="icon" type="image/svg+xml" href="favicon.svg">
-        <link rel="preload" href="public/styles/site.css" as="style">
-        <link rel="stylesheet" href="public/styles/site.css">
+        <link rel="preload" href="public/styles/site.css?v=20261228" as="style">
+        <link rel="stylesheet" href="public/styles/site.css?v=20261228">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta name="description"
             content="Principal engineer focused on platform modernization, cross-business architecture, and AI developer productivity.">
-        <meta name="theme-color" content="#0f1216" media="(prefers-color-scheme: dark)">
-        <meta name="theme-color" content="#f7f9fc" media="(prefers-color-scheme: light)">
+        <meta name="theme-color" content="#181b1a" media="(prefers-color-scheme: dark)">
+        <meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)">
         <meta property="og:title" content="Michael Liquori — Principal Software Engineer">
         <meta property="og:description"
             content="Principal engineer focused on platform modernization, cross-business architecture, and AI developer productivity.">
@@ -122,17 +114,15 @@
                 </div>
             </nav>
             <div class="hero-wrap">
-                <section class="hero container"
-                    style="display:flex;flex-direction:column;align-items:center;justify-content:center;">
-                    <div class="identity"
-                        style="display:flex;flex-direction:column;align-items:center;justify-content:center;max-width:680px;width:100%;">
+                <section class="hero container">
+                    <div class="identity">
                         <img class="avatar" src="public/img/avatar.webp" alt="Michael Liquori headshot" width="144"
-                            height="144" fetchpriority="high" style="margin-bottom:1.2rem;" />
-                        <div class="intro" style="text-align:center;width:100%;">
-                            <h1 style="margin-bottom:.5rem;">Principal Software Engineer</h1>
-                            <p class="subtitle" style="margin-bottom:.5rem;">I lead frontend platform architecture across complex React and React Native products.</p>
-                            <p class="subtitle" style="margin-bottom:1rem;">I turn fragmented systems into practical migration plans and build tools that help engineers ship.</p>
-                            <div class="cta" style="display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;">
+                            height="144" fetchpriority="high" />
+                        <div class="intro">
+                            <h1>Principal Software Engineer</h1>
+                            <p class="subtitle">I lead frontend platform architecture across complex React and React Native products.</p>
+                            <p class="subtitle">I turn fragmented systems into practical migration plans and build tools that help engineers ship.</p>
+                            <div class="cta">
                                 <a class="btn secondary small" href="https://www.linkedin.com/in/liquori/"
                                     target="_blank" rel="noopener noreferrer">
                                     <span class="linkedin-badge" aria-hidden="true">
@@ -231,7 +221,7 @@
                         </div>
                         <div class="project-actions">
                             <a class="btn secondary" href="https://www.wonder.com/"
-                                target="_blank" rel="noopener noreferrer" style="margin:0 auto;">Learn more</a>
+                                target="_blank" rel="noopener noreferrer">Learn more</a>
                         </div>
                     </article>
                     <article class="project-card project-split petfinder">
@@ -253,15 +243,14 @@
                         </div>
                         <div class="project-actions">
                             <a class="btn secondary" href="https://www.petfinder.com" target="_blank"
-                                rel="noopener noreferrer" style="margin:0 auto;">Visit site</a>
+                                rel="noopener noreferrer">Visit site</a>
                         </div>
                         <div class="project-media">
                             <div class="device-tablet">
                                 <div class="device-body">
                                     <div class="device-screen">
-                                        <video class="petfinder-demo" autoplay muted loop controls playsinline preload="metadata"
-                                            poster="public/img/petfinder-demo/cover.webp" width="1200" height="675"
-                                            style="width:100%;height:100%;object-fit:cover;">
+                                        <video class="petfinder-demo" muted loop controls playsinline preload="none"
+                                            poster="public/img/petfinder-demo/cover.webp" width="1200" height="675">
                                             <source src="public/video/petfinder-demo.webm" type="video/webm" />
                                             <source src="public/video/petfinder-demo.mp4" type="video/mp4" />
                                             <!-- Fallback text for very old browsers / a11y tech -->
@@ -272,6 +261,7 @@
                                     </div>
                                 </div>
                             </div>
+                        </div>
 
                     </article>
                     <article id="caringbridge-card" class="project-card project-split">
@@ -300,7 +290,7 @@
                         </div>
                         <div class="project-actions">
                             <a class="btn secondary" href="https://www.caringbridge.org" target="_blank"
-                                rel="noopener noreferrer" style="margin:0 auto;">Visit site</a>
+                                rel="noopener noreferrer">Visit site</a>
                         </div>
 
                     </article>
@@ -318,9 +308,9 @@
         </main>
         <footer class="footer" id="contact" aria-labelledby="contact-title">
             <div class="container"
-                style="display:flex;flex-direction:column;align-items:center;justify-content:center;max-width:600px;">
+               >
                 <h2 id="contact-title" class="visually-hidden">Contact</h2>
-                <p class="social" style="display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;">
+                <p class="social">
                     <a class="btn secondary small" href="https://www.linkedin.com/in/liquori/" target="_blank"
                         rel="noopener noreferrer">
                         <span class="linkedin-badge" aria-hidden="true">
@@ -346,7 +336,8 @@
             </div>
         </footer>
 
-        <script>
+        
+<script>
             (function () {
                 function initNavigation() {
                     if (!('IntersectionObserver' in window)) return;
@@ -378,141 +369,22 @@
                 }
             })();
 
-            // Cards are no longer click-through; only explicit links/buttons are interactive
-            (function () {
-                var cards = document.querySelectorAll('.project-card');
-                cards.forEach(function (card) {
-                    // Ensure default cursor and no button semantics
-                    card.style.cursor = '';
-                    if (card.getAttribute('role') === 'button') card.removeAttribute('role');
-                    if (card.hasAttribute('tabindex')) card.removeAttribute('tabindex');
-                });
-            })();
+            
 
-            var prefersReducedMotion = false;
-
-            // Respect reduced motion: pause autoplay videos
-            (function () {
-                try {
-                    var mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-                    prefersReducedMotion = !!(mq && mq.matches);
-                    if (prefersReducedMotion) {
-                        document.querySelectorAll('video[autoplay]').forEach(function (v) {
-                            v.pause();
-                            v.removeAttribute('autoplay');
-                            v.removeAttribute('loop');
-                            try { v.currentTime = 0; } catch (e) { }
-                        });
-                    }
-                } catch (e) { }
-            })();
-
-            // Autopause Petfinder demo when scrolled out of view (saves CPU/battery)
-            (function () {
-                if (prefersReducedMotion || !('IntersectionObserver' in window)) return;
-                var demo = document.querySelector('.petfinder-demo');
-                if (!demo) return;
-                var playing = true;
-                var obs = new IntersectionObserver(function (entries) {
-                    entries.forEach(function (entry) {
-                        if (entry.isIntersecting) {
-                            if (!playing) { try { demo.play(); playing = true; } catch (e) { } }
-                        } else {
-                            if (!demo.paused) { try { demo.pause(); playing = false; } catch (e) { } }
-                        }
-                    });
-                }, { threshold: 0.25 });
-                obs.observe(demo);
-            })();
-
-            // (removed legacy horse animation script)
-
-            // Theme toggle: two-state (dark/light) + improved SR labeling
-            (function () {
-                var root = document.documentElement;
-                var toggle = document.querySelector('.theme-toggle');
-                var storageKey = 'theme-preference';
-                var metaId = 'override-theme-color';
-                var themeColors = { dark: '#0f1216', light: '#f7f9fc' };
-
-                function systemPrefersDark() {
-                    try { return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches); } catch (e) { return true; }
-                }
-                function setMeta(theme) {
-                    if (theme === 'dark' || theme === 'light') {
-                        var m = document.getElementById(metaId) || (function () {
-                            var nm = document.createElement('meta');
-                            nm.setAttribute('name', 'theme-color');
-                            nm.id = metaId;
-                            document.head.appendChild(nm);
-                            return nm;
-                        })();
-                        m.setAttribute('content', themeColors[theme] || themeColors.dark);
-                    } else {
-                        var existing = document.getElementById(metaId);
-                        if (existing && existing.parentNode) existing.parentNode.removeChild(existing);
-                    }
-                }
-                function setToggleState(theme) {
-                    if (!toggle) return;
-                    toggle.setAttribute('data-mode', theme === 'dark' ? 'dark' : 'light');
-                    toggle.setAttribute('aria-checked', theme === 'dark' ? 'true' : 'false');
-                    var modeEl = toggle.querySelector('.switch-mode');
-                    if (modeEl) { modeEl.textContent = theme === 'dark' ? 'Dark' : 'Light'; }
-                    // Reflect current mode in aria-label for more explicit SR output
-                    toggle.setAttribute('aria-label', 'Toggle color theme (currently ' + (theme === 'dark' ? 'dark' : 'light') + ')');
-                }
-                function applyTheme(theme, persist) {
-                    if (theme === 'dark' || theme === 'light') {
-                        root.setAttribute('data-theme', theme);
-                        setToggleState(theme);
-                        setMeta(theme);
-                        if (persist) { try { localStorage.setItem(storageKey, theme); } catch (e) { } }
-                    } else {
-                        root.removeAttribute('data-theme');
-                        setMeta(null);
-                        setToggleState(systemPrefersDark() ? 'dark' : 'light');
-                        if (persist) { try { localStorage.removeItem(storageKey); } catch (e) { } }
-                    }
-                }
-
-                try {
-                    var saved = localStorage.getItem(storageKey);
-                    if (saved === 'dark' || saved === 'light') {
-                        applyTheme(saved);
-                    }
-                } catch (e) { }
-
-                if (toggle) {
-                    toggle.addEventListener('click', function () {
-                        var saved = null; try { saved = localStorage.getItem(storageKey); } catch (e) { }
-                        var current = (saved === 'dark' || saved === 'light') ? saved : 'dark';
-                        var next = current === 'dark' ? 'light' : 'dark';
-                        applyTheme(next, true);
-                    });
-                    var initial = null; try { initial = localStorage.getItem(storageKey); } catch (e) { }
-                    if (initial === 'dark' || initial === 'light') applyTheme(initial, false);
-                    else applyTheme('dark', false);
-                    try {
-                        var mq = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
-                        if (mq) {
-                            var onChange = function () {
-                                try {
-                                    var saved = localStorage.getItem(storageKey);
-                                    if (saved !== 'dark' && saved !== 'light') {
-                                        applyTheme(null, false);
-                                    }
-                                } catch (e) { }
-                            };
-                            if (mq.addEventListener) mq.addEventListener('change', onChange);
-                            else if (mq.addListener) mq.addListener(onChange);
-                        }
-                    } catch (e) { }
-                }
-            })();
-
-            // Contact: prefer LinkedIn (no mailto or copy buttons for simplicity).
-        </script>
-    </body>
-
+(function(){
+ const root=document.documentElement,button=document.querySelector('.theme-toggle');
+ function update(dark){
+  root.dataset.theme=dark?'dark':'light';
+  button.setAttribute('aria-checked',String(dark));
+  button.setAttribute('aria-label','Toggle color theme (currently '+(dark?'dark':'light')+')');
+  button.querySelector('.switch-mode').textContent=dark?'Dark':'Light';
+ }
+ update(root.dataset.theme==='dark');
+ button.addEventListener('click',()=>{
+  update(root.dataset.theme!=='dark');
+  try{localStorage.setItem('theme-preference',root.dataset.theme)}catch(e){}
+ });
+})();
+</script>
+</body>
 </html>
